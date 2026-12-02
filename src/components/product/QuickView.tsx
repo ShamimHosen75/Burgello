@@ -33,12 +33,12 @@ export const QuickView = () => {
   return (
     <Dialog open onClose={close} title={product.name} wide hideTitle>
       <div className="grid gap-6 p-5 md:grid-cols-2 md:p-8">
-        <div className="relative flex items-center justify-center rounded-[22px] bg-gradient-to-b from-espresso to-grill p-6">
-          <div aria-hidden className="absolute inset-[20%] rounded-full bg-flame/25 blur-3xl" />
+        <div className="relative overflow-hidden rounded-[22px] bg-espresso">
           <Img
             src={product.image}
             alt={product.imageAlt}
-            className="relative aspect-square w-full max-w-sm object-contain"
+            sizes="(min-width: 768px) 420px, 90vw"
+            className="aspect-square h-full w-full object-cover"
             loading="eager"
           />
         </div>

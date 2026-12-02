@@ -189,7 +189,18 @@ export const Footer = () => {
           <p>
             © {year} {brand.name}. All rights reserved.
           </p>
-          <p>Demonstration menu and prices. 3D burgers are stylised procedural renders.</p>
+          <p>
+            Demonstration menu and prices. Food photos are illustrative stock images from{' '}
+            <a
+              href="https://unsplash.com/license"
+              target="_blank"
+              rel="noreferrer"
+              className="underline underline-offset-2 hover:text-cream"
+            >
+              Unsplash
+            </a>
+            ; the builder and ingredient views are stylised 3D.
+          </p>
           {analyticsConfigured() && (
             <button type="button" className="underline" onClick={() => setConsent(false)}>
               Disable analytics

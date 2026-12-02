@@ -120,25 +120,6 @@ export const SignatureCollection = () => {
     >
       <div aria-hidden className="pointer-events-none absolute inset-0">
         <div className="absolute left-1/2 top-1/2 h-[70vh] w-[70vh] -translate-x-1/2 -translate-y-1/2 rounded-full bg-flame/15 blur-[110px]" />
-        <img
-          data-float
-          src="/images/ingredients/veg-tomato.webp"
-          alt=""
-          className="absolute left-[4%] top-[12%] w-16 opacity-80 md:w-24"
-          style={{ ['--r' as string]: '-20deg' }}
-        />
-        <img
-          data-float
-          src="/images/ingredients/veg-lettuce.webp"
-          alt=""
-          className="absolute right-[5%] top-[10%] w-20 opacity-80 md:w-28"
-        />
-        <img
-          data-float
-          src="/images/ingredients/veg-jalapeno.webp"
-          alt=""
-          className="absolute right-[14%] top-[34%] hidden w-14 opacity-70 md:block"
-        />
       </div>
 
       <div className="container-x relative text-center">
@@ -168,7 +149,7 @@ export const SignatureCollection = () => {
             <button
               key={p.id}
               type="button"
-              className="absolute left-1/2 top-[42%] w-[min(74vw,460px)] transition-[transform,opacity] duration-700 ease-[var(--ease-out-expo)] md:w-[min(40vw,500px)]"
+              className="absolute left-1/2 top-[40%] w-[min(70vw,330px)] transition-[transform,opacity] duration-700 ease-[var(--ease-out-expo)] md:w-[min(32vw,400px)]"
               style={slideStyle(offset, detail, narrow)}
               onClick={() => (isActive ? setDetail((d) => !d) : go(offset))}
               aria-label={
@@ -181,7 +162,8 @@ export const SignatureCollection = () => {
               <Img
                 src={p.image}
                 alt={p.imageAlt}
-                className="mx-auto aspect-square w-full object-contain drop-shadow-[0_40px_50px_rgba(0,0,0,0.65)]"
+                sizes="(min-width: 768px) 400px, 70vw"
+                className="mx-auto aspect-square w-full rounded-[28px] border border-ember object-cover shadow-[0_40px_70px_-25px_rgba(0,0,0,0.85)]"
                 draggable={false}
               />
             </button>

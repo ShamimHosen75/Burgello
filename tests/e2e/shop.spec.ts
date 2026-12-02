@@ -34,6 +34,20 @@ test.describe('storefront', () => {
     await expect(page.getByTestId('cart-subtotal')).toContainText('৳');
   });
 
+  test('menu shows 8 items until "See all items" is pressed', async ({ page }) => {
+    await openSite(page);
+    await scrollToSection(page, 'menu');
+    const cards = page.locator('#menu [data-testid="product-card"]');
+    await expect(cards).toHaveCount(8);
+    const toggle = page.getByTestId('menu-see-all');
+    await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    await toggle.click();
+    await expect(cards).toHaveCount(17);
+    await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+    await toggle.click();
+    await expect(cards).toHaveCount(8);
+  });
+
   test('bag survives a reload', async ({ page }) => {
     await openSite(page);
     await scrollToSection(page, 'menu');

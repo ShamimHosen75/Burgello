@@ -20,9 +20,9 @@ src/
     checkout/          CheckoutDialog, checkoutSchema (zod)
     three/             Procedural 3D: noise, textures, geometry, materials, IngredientMesh,
                        BurgerStack (stacking engine), FoodStudio (lights), SceneCanvas
-  scenes/              The three WebGL scenes (HeroScene, BreakdownScene, BuilderScene)
+  scenes/              The WebGL scenes (BreakdownScene, BuilderScene)
   stores/              zustand: cartStore (persisted), builderStore, uiStore
-  data/                Products, recipes, ingredients, categories, breakdown labels
+  data/                Products, photos (Unsplash), recipes, ingredients, categories, breakdown labels
   config/              Brand, store/contact, shipping zones, navigation
   services/            orderService (WhatsApp message), analytics (consent-gated)
   utils/               money, pricing, builderRules, stackLayout
@@ -55,7 +55,9 @@ stores/cartStore ──persist(localStorage: product ids, configs, quantities on
 
 ## Rendering and performance
 
-- Three WebGL canvases (hero, breakdown, builder), each `React.lazy` loaded. `SceneCanvas`
+- The hero, carousel, promo, menu and story use real photos from Unsplash's CDN
+  (`data/photos.ts`) with responsive `srcset`s; the hero photo is preloaded.
+- Two WebGL canvases (breakdown, builder), each `React.lazy` loaded. `SceneCanvas`
   mounts a canvas only near the viewport, sets `frameloop="never"` when off-screen, caps
   DPR at 1.75 with `AdaptiveDpr`, and wraps the scene in an error boundary that shows a
   static image fallback.

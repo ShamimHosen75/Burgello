@@ -11,7 +11,7 @@ Date: 2 Dec 2026. Environment: Linux container, Node 22.23, headless Chromium (P
 | Lint | `npm run lint` | Pass, 0 warnings |
 | Formatting | `npx prettier --check` | Pass after `prettier --write` |
 | Unit tests | `npm test` | **43 / 43 pass** across 6 files |
-| End-to-end | `npm run e2e` (against `npm run preview`) | **18 / 18 pass** (9 tests × desktop 1440×900 and Pixel 7) |
+| End-to-end | `npm run e2e` (against `npm run preview`) | **20 / 20 pass** (10 tests × desktop 1440×900 and Pixel 7) |
 | Production build | `npm run build` | Pass |
 
 ### Unit test coverage (by area)
@@ -30,7 +30,7 @@ Date: 2 Dec 2026. Environment: Linux container, Node 22.23, headless Chromium (P
 ### End-to-end scenarios
 
 Hero/SEO basics and footer year · signature carousel advances · add from menu updates
-bag badge and drawer · bag persists across reload · builder: add a patty, price changes,
+bag badge and drawer · menu shows 8 items, "See all items" reveals all 17 and "Show fewer" collapses · bag persists across reload · builder: add a patty, price changes,
 add custom burger to bag · checkout: validation errors, message contains every field and
 "Cash on Delivery", status copy is the required sentence, no "order confirmed" text, no
 WhatsApp button while unconfigured, copy button present · no horizontal scroll after
@@ -44,7 +44,7 @@ reduced-motion context renders.
 | `index` (app code) | ~80 kB | Initially |
 | `react` (+ react-dom) | ~68 kB | Initially |
 | `gsap` (+ ScrollTrigger) | ~45 kB | Initially |
-| `three` (three.js, R3F, drei) | ~270 kB | Only when a 3D scene nears the viewport |
+| `three` (three.js, R3F, drei) | ~270 kB | Only when a 3D scene (breakdown, builder) nears the viewport |
 | Scenes + studio | ~12 kB | With `three` |
 | CSS | ~11 kB | Initially |
 
@@ -62,6 +62,13 @@ critical path (see `vite.config.ts`).
   carousel responds to arrow keys; all icon buttons have labels.
 - Screen reader semantics reviewed in code (labels, `aria-live` status, `role="alert"`
   for form errors, `aria-invalid`); not tested with a real screen reader.
+
+## Photos (2 Dec 2026 update)
+
+Product and hero images now load from `images.unsplash.com`. This container's network
+blocks that host, so the photos themselves could not be viewed here. Layout was checked
+with a stand-in image routed in place of every photo (desktop and mobile). Check the
+real photos on the Vercel preview.
 
 ## Not measured / not done
 

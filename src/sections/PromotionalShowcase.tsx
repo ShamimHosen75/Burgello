@@ -9,38 +9,8 @@ import { getProduct } from '@/data/products';
 
 const lineup = ['flamezilla', 'royal-stack', 'smoky-bbq-crunch'].map((id) => getProduct(id)!);
 
-const floaters = [
-  {
-    src: '/images/ingredients/veg-tomato.webp',
-    cls: 'left-[3%] top-[18%] w-20 md:w-28',
-    r: '-15deg',
-  },
-  {
-    src: '/images/ingredients/veg-tomato.webp',
-    cls: 'right-[6%] top-[12%] w-16 md:w-24',
-    r: '25deg',
-  },
-  {
-    src: '/images/ingredients/veg-lettuce.webp',
-    cls: 'left-[12%] bottom-[22%] w-24 md:w-32',
-    r: '10deg',
-  },
-  {
-    src: '/images/ingredients/veg-tomato.webp',
-    cls: 'right-[12%] bottom-[30%] w-14 md:w-20',
-    r: '-30deg',
-  },
-  {
-    src: '/images/ingredients/veg-onion.webp',
-    cls: 'left-[42%] top-[6%] hidden w-14 md:block',
-    r: '0deg',
-  },
-  {
-    src: '/images/ingredients/veg-lettuce.webp',
-    cls: 'right-[30%] bottom-[8%] hidden w-20 md:block',
-    r: '-12deg',
-  },
-];
+/** Decorative floaters were 3D renders; removed now that the burgers are real photos. */
+const floaters: { src: string; cls: string; r: string }[] = [];
 
 export const PromotionalShowcase = () => {
   const root = useRef<HTMLElement>(null);
@@ -127,7 +97,8 @@ export const PromotionalShowcase = () => {
             <Img
               src={p.image}
               alt={p.imageAlt}
-              className="w-full drop-shadow-[0_40px_45px_rgba(0,0,0,0.7)]"
+              sizes="(min-width: 768px) 32vw, 40vw"
+              className="aspect-[4/5] w-full rounded-[22px] border border-ember object-cover shadow-[0_40px_60px_-20px_rgba(0,0,0,0.8)] md:rounded-[28px]"
             />
             <span className="mt-2 block text-center text-xs font-bold uppercase tracking-[0.2em] text-taupe transition-colors group-hover:text-cheese md:text-sm">
               {p.name}

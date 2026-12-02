@@ -27,9 +27,10 @@ the dev build in headless Chromium (software WebGL), at 1440×900 and 390×844.
 
 ## Known differences (deliberate or limitations)
 
-- **Photorealism.** The reference hero looks like pre-rendered video. Burgello renders
-  stylised procedural geometry in real time. Cheese edges and lettuce frills are
-  simplified; close-ups look "toy-like" rather than photographic.
+- **Photos (updated 2 Dec 2026).** At the owner's request, the hero, carousel, promo,
+  menu and story now use real Unsplash food photos instead of 3D renders, so the
+  screenshots above are out of date for those sections. The builder and ingredient
+  breakdown keep the stylised procedural 3D, which looks "toy-like" in close-up.
 - **Software WebGL in screenshots.** Headless Chromium uses SwiftShader, so lighting and
   anti-aliasing in these screenshots are slightly flatter than on a real GPU.
 - **No fabricated data.** Ratings, order counters, temperatures and delivery times shown

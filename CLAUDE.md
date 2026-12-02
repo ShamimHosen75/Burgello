@@ -21,6 +21,9 @@ Vite + React 19 + TypeScript (strict) + Tailwind 4 + three.js/R3F + GSAP. Fronte
 - **Money is integer paisa.** Use `utils/pricing.ts` and `utils/money.ts`; never compute
   totals elsewhere.
 - **3D is procedural and must be described that way.** Don't call it photoreal.
+- **Product photos are Unsplash stock photos** (`src/data/photos.ts`), credited in
+  `docs/ASSET_LICENSES.md`. Only add photos that are free under the Unsplash License
+  (not Unsplash+), and never present them as the restaurant's own dishes.
 - **Don't redesign the supplied logo or favicon** (`brand-source/`).
 - **One owner per animated value:** GSAP writes refs, R3F `useFrame` owns Three.js
   transforms. Wrap GSAP in `useGsap` so it is cleaned up.

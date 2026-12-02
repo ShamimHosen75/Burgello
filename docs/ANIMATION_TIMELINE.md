@@ -21,7 +21,7 @@ Timings refined from 1 fps frame extraction of the reference; durations are esti
 | 01:03–01:12 | Story heading, split image + text, cards | Heading reveal, image parallax (y −8%), pillars stagger | GSAP |
 | 01:12–01:20 | Big transition type, then "Stack it your way" | Word-by-word reveal scrubbed, glow intensity follows progress | GSAP ScrollTrigger scrub |
 | 01:20–01:53 | Builder: top bun lifts, layer drops, price delta flash | Layer targets recomputed from state; new layer drops from +1.8 units above and settles in ~0.6 s (damped), scale 0.6 → 1; exiting layer flies up & fades 0.35 s; price delta chip | R3F damping (no GSAP to avoid conflicts) |
-| 01:53–02:00 | Scooter rides along line-art road | Scooter loops L→R across road, wheels rotate, skyline parallax | GSAP timeline + SVG |
+| 01:53–02:00 | Scooter rides along line-art road | Filled scooter-and-rider illustration rides slowly to the house (~15 s loop): eases away, cruises, brakes to a stop; wheels turn with distance travelled, body bobs and leans; skyline parallax | GSAP timeline + SVG |
 | 02:00–02:13 | Footer | Footer columns fade in | GSAP |
 
 ## Rules

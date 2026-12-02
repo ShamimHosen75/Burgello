@@ -63,6 +63,7 @@
   html {
     background: var(--color-charcoal);
     color: var(--color-cream);
+    color-scheme: dark;
     scroll-behavior: smooth;
     -webkit-tap-highlight-color: transparent;
   }
@@ -72,6 +73,31 @@
     overflow-x: clip;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
+  }
+  /* Slim scrollbar on a transparent track, tinted to the dark theme. Chrome, Edge and
+     Safari use the ::-webkit rules (no arrow buttons); Firefox uses the standard ones. */
+  @supports not selector(::-webkit-scrollbar) {
+    html {
+      scrollbar-width: thin;
+      scrollbar-color: rgb(255 240 213 / 0.22) transparent;
+    }
+  }
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track,
+  ::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgb(255 240 213 / 0.22);
+    border: 2px solid transparent;
+    border-radius: 999px;
+    background-clip: padding-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: rgb(244 81 30 / 0.7);
   }
   ::selection {
     background: var(--color-flame);
@@ -246,15 +272,5 @@
   }
   100% {
     transform: scale(1);
-  }
-}
-.wheel-spin {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: wheel-spin 0.6s linear infinite;
-}
-@keyframes wheel-spin {
-  to {
-    transform: rotate(360deg);
   }
 }

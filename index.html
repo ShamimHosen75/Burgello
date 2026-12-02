@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Burgello — Signature Burgers &amp; Build Your Own Burger</title>
+    <meta
+      name="description"
+      content="Explore Burgello's signature burgers, discover bold flavours, and build your own burger through an immersive interactive 3D experience."
+    />
+    <meta name="theme-color" content="#19110D" />
+    <link rel="canonical" href="https://burgello.com/" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/branding/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/branding/favicon-192.png" />
+    <link rel="apple-touch-icon" href="/branding/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Burgello" />
+    <meta property="og:title" content="Burgello — Where Every Bite Rules." />
+    <meta
+      property="og:description"
+      content="Signature burgers and a real-time 3D build-your-own burger experience."
+    />
+    <meta property="og:url" content="https://burgello.com/" />
+    <meta property="og:image" content="https://burgello.com/branding/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Burgello — Where Every Bite Rules." />
+    <meta name="twitter:image" content="https://burgello.com/branding/og-image.jpg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@700;800;900&display=swap"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@700&text=%E0%A7%B3&display=swap"
+    />
+    <link rel="preload" as="image" href="/images/hero/hero-fallback.webp" fetchpriority="high" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Restaurant",
+        "name": "Burgello",
+        "slogan": "Where Every Bite Rules.",
+        "url": "https://burgello.com/",
+        "logo": "https://burgello.com/branding/logo.png",
+        "image": "https://burgello.com/branding/og-image.jpg",
+        "servesCuisine": "Burgers",
+        "currenciesAccepted": "BDT",
+        "paymentAccepted": "Cash"
+      }
+    </script>
+  </head>
+  <body>
+    <noscript>
+      <div style="padding:24px;font-family:sans-serif;color:#FFF0D5;background:#19110D">
+        Burgello needs JavaScript for the interactive menu and burger builder.
+      </div>
+    </noscript>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,10 @@
+node_modules
+dist
+coverage
+test-results
+playwright-report
+.vercel
+*.log
+.DS_Store
+# Reference recording and frames show a third-party brand; keep them local only.
+references/

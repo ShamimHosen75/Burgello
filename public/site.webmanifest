@@ -1,0 +1,13 @@
+{
+  "name": "Burgello — The Art of Burgers",
+  "short_name": "Burgello",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#19110D",
+  "theme_color": "#19110D",
+  "icons": [
+    { "src": "/branding/favicon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/branding/favicon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/branding/pwa-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

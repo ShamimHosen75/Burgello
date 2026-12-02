@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import { brand } from '@/config/brand';
-import { photos, photoUrl } from '@/data/photos';
 import { prefersReducedMotion } from '@/hooks/useReducedMotion';
 
 const MAX_WAIT_MS = 3000;
@@ -8,17 +7,18 @@ const MAX_WAIT_MS = 3000;
 /** Loads only what the first screen needs and reports real progress. */
 const tasks: (() => Promise<unknown>)[] = [
   () => document.fonts?.ready ?? Promise.resolve(),
+  () => import('@/scenes/HeroScene'),
   () =>
     new Promise((resolve) => {
       const img = new Image();
       img.onload = img.onerror = resolve;
-      img.src = photoUrl(photos.hero, 1400, 1400);
+      img.src = '/images/hero/hero-fallback.webp';
     }),
 ];
 
 /**
  * Short branded intro. No artificial delay: it disappears as soon as fonts,
- * and the hero photo are ready (or after 3 s at most, so a
+ * the hero scene code and the hero image are ready (or after 3 s at most, so a
  * slow asset can never block the site).
  */
 export const Preloader = () => {

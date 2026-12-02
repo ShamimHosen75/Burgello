@@ -1,43 +1,4 @@
 import type { Product } from '@/types';
-import { photos, photoUrl, type PhotoKey } from './photos';
-
-/** Which real photo illustrates each product, and what that photo shows. */
-const productPhotos: Record<string, { key: PhotoKey; alt: string }> = {
-  'burgello-classic': { key: 'classic', alt: 'Photo of a cheeseburger with lettuce and tomato' },
-  flamezilla: {
-    key: 'flamezilla',
-    alt: 'Photo of a cheeseburger with lettuce, tomato and onion on a dark surface',
-  },
-  'smoky-bbq-crunch': { key: 'smokyBbq', alt: 'Photo of a burger on a wooden table' },
-  'truffle-melt': { key: 'truffle', alt: 'Photo of a burger on a black ceramic plate' },
-  'royal-stack': {
-    key: 'royal',
-    alt: 'Photo of a double cheeseburger with pickles on a dark surface',
-  },
-  'smash-single': { key: 'smashSingle', alt: 'Photo of a cheeseburger on a black plate' },
-  'smash-double': { key: 'smashDouble', alt: 'Photo of a double patty cheeseburger' },
-  'crispy-chicken-classic': {
-    key: 'crispyChicken',
-    alt: 'Photo of a chicken burger with lettuce and mayonnaise',
-  },
-  'spicy-chicken-blaze': {
-    key: 'spicyChicken',
-    alt: 'Photo of a chicken burger on a black background',
-  },
-  'garden-veg': { key: 'gardenVeg', alt: 'Photo of a burger with sliced tomatoes and vegetables' },
-  'combo-classic': { key: 'comboClassic', alt: 'Photo of a burger with lettuce and fries' },
-  'combo-flamezilla': { key: 'comboFlamezilla', alt: 'Photo of a burger with fries' },
-  'side-fries': { key: 'fries', alt: 'Photo of fries in a black paper cone' },
-  'side-loaded-fries': { key: 'loadedFries', alt: 'Photo of fries on a black plate' },
-  'side-onion-rings': { key: 'onionRings', alt: 'Photo of crispy fried onion rings' },
-  'drink-soft': { key: 'softDrink', alt: 'Photo of a red drink cup' },
-  'drink-lemonade': { key: 'lemonade', alt: 'Photo of a glass of iced lemonade' },
-};
-
-export const productImage = (id: string, width = 900, height = width): string => {
-  const entry = productPhotos[id];
-  return entry ? photoUrl(photos[entry.key], width, height) : '/images/burgers/custom.webp';
-};
 
 /**
  * Proposed demonstration menu. Names, descriptions and prices (paisa) are
@@ -53,9 +14,8 @@ const burger = (
   rating: null,
   allergens: [],
   available: true,
+  image: `/images/burgers/${p.id}.webp`,
   ...p,
-  image: p.image ?? productImage(p.id),
-  imageAlt: productPhotos[p.id]?.alt ?? p.imageAlt,
 });
 
 export const products: Product[] = [
@@ -235,6 +195,7 @@ export const products: Product[] = [
   }),
   burger({
     id: 'side-fries',
+    image: '/images/sides/fries.webp',
     slug: 'french-fries',
     name: 'French Fries',
     category: 'sides',
@@ -248,6 +209,7 @@ export const products: Product[] = [
   }),
   burger({
     id: 'side-loaded-fries',
+    image: '/images/sides/loaded-fries.webp',
     slug: 'loaded-fries',
     name: 'Loaded Fries',
     category: 'sides',
@@ -261,6 +223,7 @@ export const products: Product[] = [
   }),
   burger({
     id: 'side-onion-rings',
+    image: '/images/sides/onion-rings.webp',
     slug: 'onion-rings',
     name: 'Onion Rings',
     category: 'sides',
@@ -274,6 +237,7 @@ export const products: Product[] = [
   }),
   burger({
     id: 'drink-soft',
+    image: '/images/sides/drink.webp',
     slug: 'soft-drink',
     name: 'Soft Drink',
     category: 'beverages',
@@ -287,6 +251,7 @@ export const products: Product[] = [
   }),
   burger({
     id: 'drink-lemonade',
+    image: '/images/sides/lemonade.webp',
     slug: 'iced-lemonade',
     name: 'Iced Lemonade',
     category: 'beverages',

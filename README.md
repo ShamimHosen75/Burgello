@@ -43,14 +43,12 @@ npm run dev          # http://localhost:5173
 
 Add `?nowebgl` to the URL to preview the non-WebGL fallback.
 
-## About the images and 3D
+## About the 3D assets
 
-- **Photos:** the hero, signature carousel, promo, menu and story use real food photos
-  from Unsplash (free licence), hotlinked from `images.unsplash.com` and listed in
-  `src/data/photos.ts`. They are illustrative stock photos, not Burgello's own dishes;
-  swap in the restaurant's photography when it exists.
-- **3D:** the burger builder and the ingredient breakdown use **procedural** 3D burgers
-  built in code. They are stylised, not photoreal scans or licensed models. See
+All burgers and ingredients are **procedural**: built in code from lathe, cylinder and
+displaced plane geometry with generated canvas textures. They are stylised, not
+photoreal scans or licensed models. Product images on the site are offline renders of
+the same procedural meshes, so the builder and the photos always match. See
 [docs/ASSET_LICENSES.md](docs/ASSET_LICENSES.md) and
 [docs/BURGER_BUILDER_GUIDE.md](docs/BURGER_BUILDER_GUIDE.md) for how to swap in real
 GLB models later.
@@ -62,7 +60,6 @@ GLB models later.
 | WhatsApp number, phone, email, address, hours, social links, analytics IDs | `src/config/store.ts` |
 | Delivery zones and fees | `src/config/shipping.ts` |
 | Products, prices, descriptions | `src/data/products.ts`, recipes in `src/data/recipes.ts` |
-| Product photos | `src/data/photos.ts` (photo per product in `products.ts`) |
 | Builder ingredients, prices, limits | `src/data/ingredients.ts`, `src/data/categories.ts` |
 | Brand name, tagline, SEO | `src/config/brand.ts`, `index.html` |
 

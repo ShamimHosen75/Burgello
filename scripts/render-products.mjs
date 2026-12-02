@@ -10,6 +10,7 @@ import { execFileSync } from 'node:child_process';
 const base = process.env.RENDER_URL ?? 'http://127.0.0.1:5173/render.html';
 const filter = process.argv[2] ?? '';
 
+const burgers = ['burgello-classic', 'flamezilla', 'smoky-bbq-crunch', 'truffle-melt', 'royal-stack', 'smash-single', 'smash-double', 'crispy-chicken-classic', 'spicy-chicken-blaze', 'garden-veg', 'showcase'];
 const ingredients = [
   'bun-sesame', 'bun-brioche', 'bun-potato', 'bun-wheat',
   'patty-beef', 'patty-chicken', 'patty-spicy', 'patty-double-beef', 'patty-veg',
@@ -18,14 +19,15 @@ const ingredients = [
   'sauce-signature', 'sauce-bbq', 'sauce-garlic-mayo', 'sauce-spicy', 'sauce-mustard', 'sauce-ketchup',
   'addon-extra-patty', 'addon-extra-cheese', 'addon-egg', 'addon-caramelized-onion', 'addon-onion-rings', 'addon-crispy-mushroom',
 ];
+const sides = ['fries', 'loaded-fries', 'drink', 'lemonade', 'onion-rings'];
 
 const jobs = [
-  // Product photos are real Unsplash photos (src/data/photos.ts); only the custom
-  // burger thumbnail and builder/breakdown assets are rendered from the 3D code.
-  { out: 'burgers/custom', q: 'kind=burger&id=showcase', size: [900, 900] },
+  ...burgers.map((id) => ({ out: `burgers/${id}`, q: `kind=burger&id=${id}`, size: [900, 900] })),
+  { out: 'hero/hero-fallback', q: 'kind=burger&id=showcase&angle=0.18', size: [1000, 1200] },
   { out: 'hero/breakdown-fallback', q: 'kind=burger&id=showcase&angle=0.12&explode=1&dist=12', size: [900, 1400] },
   ...ingredients.map((id) => ({ out: `ingredients/${id}`, q: `kind=ingredient&id=${id}&angle=0.62`, size: [400, 400] })),
   ...ingredients.map((id) => ({ out: `layers/${id}`, q: `kind=ingredient&id=${id}&angle=0.16`, size: [600, 300] })),
+  ...sides.map((id) => ({ out: `sides/${id}`, q: `kind=side&id=${id}&angle=0.3`, size: [900, 900] })),
 ].filter((j) => j.out.includes(filter));
 
 const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });

@@ -28,16 +28,15 @@ export const ProductCard = ({ product }: { product: Product }) => {
       className="card group relative flex h-full flex-col overflow-hidden transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1.5 hover:border-cheese/50 hover:shadow-[0_30px_80px_-30px_rgb(244_81_30/0.45)]"
       data-testid="product-card"
     >
-      <div className="relative aspect-[4/3] overflow-hidden bg-espresso">
+      <div className="relative aspect-[4/3] overflow-hidden bg-gradient-to-b from-espresso to-grill">
+        <div
+          aria-hidden
+          className="absolute inset-x-[15%] bottom-[8%] top-[20%] rounded-full bg-flame/20 blur-3xl transition-opacity group-hover:opacity-100"
+        />
         <Img
           src={product.image}
           alt={product.imageAlt}
-          sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 92vw"
-          className="h-full w-full object-cover transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:scale-[1.06]"
-        />
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-grill/70 via-transparent to-transparent"
+          className="relative h-full w-full object-contain p-4 transition-transform duration-500 ease-[var(--ease-out-expo)] group-hover:scale-[1.07]"
         />
         {product.badge && (
           <span className="absolute right-3 top-3 rounded-full bg-cheese px-2.5 py-1 text-[0.65rem] font-extrabold uppercase tracking-widest text-charcoal">

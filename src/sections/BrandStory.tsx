@@ -3,7 +3,6 @@ import { useRef } from 'react';
 import { gsap, useGsap } from '@/animations/gsap';
 import { parallax, slideUp, textReveal } from '@/animations/presets';
 import { Eyebrow, Headline } from '@/components/ui/Headline';
-import { photos, photoUrl } from '@/data/photos';
 import { Img } from '@/components/ui/Img';
 import { brand } from '@/config/brand';
 
@@ -74,16 +73,15 @@ export const BrandStory = () => {
             data-story-card
             className="relative overflow-hidden rounded-[28px] border border-ember bg-gradient-to-b from-grill to-espresso"
           >
+            <div
+              aria-hidden
+              className="absolute inset-x-[10%] top-[25%] h-2/3 rounded-full bg-flame/30 blur-[90px]"
+            />
             <div data-story-img className="relative">
               <Img
-                src={photoUrl(photos.royal, 1000, 1000)}
-                alt="Photo of a double cheeseburger with pickles on a dark surface"
-                sizes="(min-width: 1024px) 560px, 92vw"
-                className="aspect-square w-full object-cover"
-              />
-              <div
-                aria-hidden
-                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-espresso/80 via-transparent to-transparent"
+                src="/images/burgers/royal-stack.webp"
+                alt="The Royal Stack burger with two patties and layered cheddar"
+                className="mx-auto aspect-square w-[88%] object-contain py-6 drop-shadow-[0_40px_50px_rgba(0,0,0,0.7)]"
               />
             </div>
             <div className="absolute bottom-4 left-4 flex items-center gap-3 rounded-2xl border border-ember bg-espresso/85 px-4 py-3 backdrop-blur">

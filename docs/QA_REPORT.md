@@ -44,7 +44,7 @@ reduced-motion context renders.
 | `index` (app code) | ~80 kB | Initially |
 | `react` (+ react-dom) | ~68 kB | Initially |
 | `gsap` (+ ScrollTrigger) | ~45 kB | Initially |
-| `three` (three.js, R3F, drei) | ~270 kB | Only when a 3D scene (breakdown, builder) nears the viewport |
+| `three` (three.js, R3F, drei) | ~270 kB | Only when a 3D scene nears the viewport |
 | Scenes + studio | ~12 kB | With `three` |
 | CSS | ~11 kB | Initially |
 
@@ -62,13 +62,6 @@ critical path (see `vite.config.ts`).
   carousel responds to arrow keys; all icon buttons have labels.
 - Screen reader semantics reviewed in code (labels, `aria-live` status, `role="alert"`
   for form errors, `aria-invalid`); not tested with a real screen reader.
-
-## Photos (2 Dec 2026 update)
-
-Product and hero images now load from `images.unsplash.com`. This container's network
-blocks that host, so the photos themselves could not be viewed here. Layout was checked
-with a stand-in image routed in place of every photo (desktop and mobile). Check the
-real photos on the Vercel preview.
 
 ## Not measured / not done
 

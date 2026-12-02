@@ -42,13 +42,11 @@ optional `badge` (descriptive only, e.g. "Spicy"; never "Best seller" without da
 
 - `signature: true` puts a product in "The Signature Five" carousel (keep it to five).
 - `available: false` keeps the card but disables ordering.
-- Each product's photo is chosen in `productPhotos` in `src/data/products.ts`, using the
-  Unsplash photos listed in `src/data/photos.ts`. To add one, put its CDN id,
-  photographer and page slug in `photos.ts` and credit it in `docs/ASSET_LICENSES.md`.
-- The restaurant's own photography can replace any of them: drop a WebP in
-  `public/images/burgers/` and pass `image: '/images/burgers/<file>.webp'` in the product.
-- `recipes.ts` (same `id`) defines the burger's layers when a customer taps
-  "Customise" and it opens in the 3D builder.
+- A burger's 3D/rendered look comes from its recipe in `src/data/recipes.ts` (same
+  `id`). To change the image after editing a recipe, run `npm run render:products <id>`
+  with the dev server running.
+- Real photography can replace any image: drop a WebP in `public/images/burgers/` and
+  point `image` at it.
 
 ## Builder ingredients (`src/data/ingredients.ts`, `src/data/categories.ts`)
 

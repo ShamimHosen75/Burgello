@@ -92,11 +92,7 @@ export const CartDrawer = () => {
             {items.map((item) => (
               <li key={item.key} className="flex gap-3 py-4" data-testid="cart-item">
                 <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl bg-grill">
-                  <Img
-                    src={item.image}
-                    alt=""
-                    className={`h-16 w-16 shrink-0 rounded-xl ${item.kind === 'custom' ? 'object-contain' : 'object-cover'}`}
-                  />
+                  <Img src={item.image} alt="" className="h-16 w-16 object-contain" />
                 </div>
                 <div className="min-w-0 flex-1">
                   <div className="flex items-start justify-between gap-2">

@@ -72,7 +72,7 @@ export const parallax = (target: Targets, trigger: Element, reduced: boolean, am
         {
           yPercent: amount / 2,
           ease: 'none',
-          scrollTrigger: { trigger, start: 'top bottom', end: 'bottom top', scrub: true },
+          scrollTrigger: { trigger, start: 'top bottom', end: 'bottom top', scrub: 0.8 },
         },
       );
 

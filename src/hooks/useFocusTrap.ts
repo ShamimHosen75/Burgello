@@ -1,4 +1,5 @@
 import { useEffect, type RefObject } from 'react';
+import { lockScroll } from '@/animations/smoothScroll';
 
 const FOCUSABLE =
   'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
@@ -44,10 +45,12 @@ export const useFocusTrap = (
     document.addEventListener('keydown', onKey);
     const overflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
+    lockScroll(true);
     return () => {
       cancelAnimationFrame(raf);
       document.removeEventListener('keydown', onKey);
       document.body.style.overflow = overflow;
+      lockScroll(false);
       previous?.focus?.();
     };
   }, [ref, active, onClose]);

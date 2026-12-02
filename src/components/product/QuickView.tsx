@@ -1,3 +1,4 @@
+import { scrollToElement } from '@/animations/smoothScroll';
 import { ShoppingBag, Wand2 } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Dialog } from '@/components/ui/Dialog';
@@ -88,7 +89,7 @@ export const QuickView = () => {
                 onClick={() => {
                   load(recipe);
                   close();
-                  document.getElementById('build')?.scrollIntoView({ behavior: 'smooth' });
+                  scrollToElement(document.getElementById('build'));
                 }}
               >
                 <Wand2 size={15} /> Customise in the burger builder

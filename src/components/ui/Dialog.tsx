@@ -62,7 +62,9 @@ export const Dialog = ({
             <X size={18} />
           </button>
         </div>
-        <div className="flex-1 overflow-y-auto overscroll-contain">{children}</div>
+        <div className="flex-1 overflow-y-auto overscroll-contain" data-lenis-prevent>
+          {children}
+        </div>
         {footer && (
           <div className="border-t border-ember/70 bg-espresso/60 px-5 py-4 md:px-6">{footer}</div>
         )}

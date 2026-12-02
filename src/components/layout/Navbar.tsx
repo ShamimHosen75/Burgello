@@ -92,11 +92,11 @@ export const Navbar = () => {
               <a
                 href={`#${item.id}`}
                 aria-current={active === item.id ? 'true' : undefined}
-                className={`group relative rounded-full px-3.5 py-2 text-[0.72rem] font-bold uppercase tracking-[0.16em] transition-colors ${active === item.id ? 'text-cheese' : 'text-cream/75 hover:text-cream'}`}
+                className={`group relative whitespace-nowrap rounded-full px-2.5 py-2 text-[0.7rem] font-bold uppercase tracking-[0.12em] transition-colors xl:px-3.5 xl:text-[0.72rem] xl:tracking-[0.16em] ${active === item.id ? 'text-cheese' : 'text-cream/75 hover:text-cream'}`}
               >
                 {item.label}
                 <span
-                  className={`absolute inset-x-3.5 -bottom-0.5 h-[2px] origin-left rounded bg-flame transition-transform duration-300 ${active === item.id ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'}`}
+                  className={`absolute inset-x-2.5 -bottom-0.5 xl:inset-x-3.5 h-[2px] origin-left rounded bg-flame transition-transform duration-300 ${active === item.id ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'}`}
                 />
               </a>
             </li>

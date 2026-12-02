@@ -1,5 +1,8 @@
 @import 'tailwindcss';
 
+/* Side-by-side hero layout: tablets and up, but only in landscape. Portrait tablets stack. */
+@custom-variant wide (@media (min-width: 48rem) and (orientation: landscape));
+
 @theme {
   --color-charcoal: #19110d;
   --color-grill: #2b1b14;
@@ -77,6 +80,20 @@
   section[id] {
     scroll-margin-top: 72px;
   }
+  /* Lenis smooth wheel scrolling (desktop only, see animations/smoothScroll.ts) */
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  html.lenis {
+    scroll-behavior: auto;
+  }
+  .lenis.lenis-stopped {
+    overflow: clip;
+  }
+  .lenis [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
   :focus-visible {
     outline: 2px solid var(--color-cheese);
     outline-offset: 3px;
@@ -106,6 +123,11 @@
   @media (min-width: 768px) {
     .container-x {
       padding-inline: 32px;
+    }
+  }
+  @media (min-width: 1800px) {
+    .container-x {
+      max-width: 1440px;
     }
   }
   .eyebrow {

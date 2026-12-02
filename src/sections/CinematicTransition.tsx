@@ -23,7 +23,7 @@ export const CinematicTransition = () => {
       yPercent: 0,
       stagger: 0.18,
       ease: 'power2.out',
-      scrollTrigger: { trigger: root.current, start: 'top 75%', end: 'center 45%', scrub: 0.6 },
+      scrollTrigger: { trigger: root.current, start: 'top 75%', end: 'center 45%', scrub: 0.9 },
     });
     gsap.fromTo(
       q('[data-glow]'),
@@ -36,14 +36,14 @@ export const CinematicTransition = () => {
           trigger: root.current,
           start: 'top bottom',
           end: 'bottom top',
-          scrub: true,
+          scrub: 0.8,
         },
       },
     );
     gsap.from(q('[data-next]'), {
       y: 50,
       opacity: 0,
-      scrollTrigger: { trigger: q('[data-next]')[0], start: 'top 90%', end: 'top 60%', scrub: 0.6 },
+      scrollTrigger: { trigger: q('[data-next]')[0], start: 'top 90%', end: 'top 60%', scrub: 0.9 },
     });
   });
 

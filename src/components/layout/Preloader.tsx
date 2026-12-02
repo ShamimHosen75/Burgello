@@ -1,3 +1,4 @@
+import { useUiStore } from '@/stores/uiStore';
 import { useEffect, useState } from 'react';
 import { brand } from '@/config/brand';
 import { prefersReducedMotion } from '@/hooks/useReducedMotion';
@@ -46,6 +47,7 @@ export const Preloader = () => {
 
   useEffect(() => {
     if (!hidden) return;
+    useUiStore.getState().setIntroDone();
     const t = window.setTimeout(() => setGone(true), prefersReducedMotion() ? 0 : 750);
     return () => window.clearTimeout(t);
   }, [hidden]);

@@ -8,6 +8,9 @@ export interface Toast {
 }
 
 interface UiState {
+  /** True once the preloader has faded, so intro animations start in view. */
+  introDone: boolean;
+  setIntroDone: () => void;
   cartOpen: boolean;
   checkoutOpen: boolean;
   mobileNavOpen: boolean;
@@ -29,6 +32,8 @@ interface UiState {
 let toastId = 0;
 
 export const useUiStore = create<UiState>()((set, get) => ({
+  introDone: false,
+  setIntroDone: () => set({ introDone: true }),
   cartOpen: false,
   checkoutOpen: false,
   mobileNavOpen: false,

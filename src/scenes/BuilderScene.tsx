@@ -40,7 +40,9 @@ export const BuilderScene = ({ interactive }: { interactive: boolean }) => {
     const fitWidth = 3.1 / cam.aspect;
     const needed =
       Math.max(fitHeight, fitWidth) / (2 * Math.tan(THREE.MathUtils.degToRad(cam.fov / 2)));
-    const target = THREE.MathUtils.clamp(needed, 5.5, 24) * (portrait ? 1.05 : 1);
+    // narrow canvases (phones) also leave room for the view controls overlaid at the bottom
+    const narrow = size.width < 560;
+    const target = THREE.MathUtils.clamp(needed, 5.5, 24) * (narrow ? 1.45 : portrait ? 1.05 : 1);
     const ctl = controls.current;
     if (ctl) {
       const dir = camera.position.clone().sub(ctl.target).normalize();

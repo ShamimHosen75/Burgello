@@ -61,13 +61,13 @@ export const PromotionalShowcase = () => {
         scale: 1,
         stagger: 0.12,
         ease: 'power3.out',
-        scrollTrigger: { trigger: root.current, start: 'top 75%', end: 'center 60%', scrub: 0.8 },
+        scrollTrigger: { trigger: root.current, start: 'top 75%', end: 'center 60%', scrub: 1 },
       },
     );
     gsap.to(q('[data-float-layer]'), {
       yPercent: -25,
       ease: 'none',
-      scrollTrigger: { trigger: root.current, start: 'top bottom', end: 'bottom top', scrub: true },
+      scrollTrigger: { trigger: root.current, start: 'top bottom', end: 'bottom top', scrub: 0.8 },
     });
     gsap.from(q('[data-cta]'), {
       y: 30,

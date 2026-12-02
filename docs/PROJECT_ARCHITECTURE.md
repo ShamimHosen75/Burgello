@@ -68,6 +68,10 @@ stores/cartStore ──persist(localStorage: product ids, configs, quantities on
 
 ## Animation ownership
 
+Smooth wheel scrolling (Lenis, `animations/smoothScroll.ts`) runs on desktop only, off for reduced
+motion and touch. It is ticked by GSAP and calls `ScrollTrigger.update`; dialogs pause it, and
+scrollable panels carry `data-lenis-prevent`. Use `scrollToElement()` instead of `scrollIntoView`.
+
 GSAP owns DOM motion and scroll progress. For 3D, GSAP writes plain numbers into refs
 (e.g. scroll progress, explode amount) and the R3F `useFrame` loop reads them and owns
 every Three.js transform. Nothing is animated by both. All GSAP work runs inside

@@ -1,3 +1,4 @@
+import { scrollToElement } from '@/animations/smoothScroll';
 import { ChevronDown, ChevronUp } from 'lucide-react';
 import { useMemo, useRef, useState } from 'react';
 import { gsap, ScrollTrigger, useGsap } from '@/animations/gsap';
@@ -55,7 +56,7 @@ export const BurgerMenu = () => {
   };
   const showFewer = () => {
     setShowAll(false);
-    root.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    scrollToElement(root.current);
   };
 
   return (

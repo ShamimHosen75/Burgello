@@ -1,3 +1,4 @@
+import { scrollToElement } from '@/animations/smoothScroll';
 import { ChevronLeft, ChevronRight, ShoppingBag, X, Zap } from 'lucide-react';
 import { useCallback, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
 import { gsap, useGsap } from '@/animations/gsap';
@@ -107,7 +108,7 @@ export const SignatureCollection = () => {
     const recipe = recipes[product.id];
     if (recipe) loadBuilder(recipe);
     track('builder_open', { source: 'signature', item_id: product.id });
-    document.getElementById('build')?.scrollIntoView({ behavior: 'smooth' });
+    scrollToElement(document.getElementById('build'));
   };
 
   return (

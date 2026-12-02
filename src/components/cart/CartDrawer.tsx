@@ -1,3 +1,4 @@
+import { scrollToElement } from '@/animations/smoothScroll';
 import { MessageCircle, Pencil, ShoppingBag, Trash2 } from 'lucide-react';
 import { Dialog } from '@/components/ui/Dialog';
 import { Button } from '@/components/ui/Button';
@@ -134,10 +135,7 @@ export const CartDrawer = () => {
                           });
                           close();
                           window.setTimeout(
-                            () =>
-                              document
-                                .getElementById('build')
-                                ?.scrollIntoView({ behavior: 'smooth' }),
+                            () => scrollToElement(document.getElementById('build')),
                             50,
                           );
                         }}

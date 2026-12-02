@@ -128,7 +128,7 @@ export const Delivery = () => {
     gsap.to(q('[data-skyline]'), {
       x: -40,
       ease: 'none',
-      scrollTrigger: { trigger: root.current, start: 'top bottom', end: 'bottom top', scrub: true },
+      scrollTrigger: { trigger: root.current, start: 'top bottom', end: 'bottom top', scrub: 0.8 },
     });
     gsap.to(q('[data-bob]'), { y: -3, duration: 0.25, yoyo: true, repeat: -1, ease: 'sine.inOut' });
   });
@@ -157,10 +157,12 @@ export const Delivery = () => {
         </div>
       </div>
 
-      <div className="relative mt-10 md:mt-14" aria-hidden>
+      {/* On narrow screens the street overflows to the left, so the house and the
+          scooter's arrival stay in view instead of being cropped off the right. */}
+      <div className="relative mt-10 flex justify-end md:mt-14" aria-hidden>
         <svg
           viewBox="0 0 1200 260"
-          className="h-auto w-full min-w-[720px] -translate-x-[8%] md:min-w-0 md:translate-x-0"
+          className="h-auto w-full min-w-[600px] shrink-0 md:min-w-0"
           preserveAspectRatio="xMidYMax meet"
         >
           <defs>
@@ -216,7 +218,7 @@ export const Delivery = () => {
       <div className="container-x pb-20 pt-12 md:pb-24">
         <div data-steps className="grid gap-4 md:grid-cols-3">
           {steps.map(({ icon: Icon, title, text }, i) => (
-            <div key={title} data-step className="card flex gap-4 p-5">
+            <div key={title} data-step className="card flex gap-4 p-5 md:flex-col lg:flex-row">
               <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-cheese/15 text-cheese">
                 <Icon size={20} />
               </span>

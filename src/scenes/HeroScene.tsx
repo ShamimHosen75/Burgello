@@ -6,18 +6,26 @@ import { FoodStudio } from '@/components/three/FoodStudio';
 import { mulberry32 } from '@/components/three/noise';
 import { smokeTexture, softDotTexture } from '@/components/three/textures';
 import { recipes } from '@/data/recipes';
+import { useUiStore } from '@/stores/uiStore';
 
 interface HeroSceneProps {
   /** 0 → 1 as the hero scrolls out of view (written by GSAP). */
   scrollRef: RefObject<number>;
   reduced: boolean;
   mobile: boolean;
+  /** Copy on the left, burger on the right (landscape tablets and desktops). */
+  sideBySide: boolean;
 }
 
 const START_EXPLODE = 1;
-const HOLD = 0.9;
-const ASSEMBLE = 2.6;
-const easeInOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
+/** Seconds the layers float apart before assembling (reference holds ~1.5 s). */
+const HOLD = 1.5;
+/** Seconds for the layers to close up: slow and cinematic, like the reference. */
+const ASSEMBLE = 3.4;
+/** Quintic-ish ease: soft start, long glide into place, no hard stop. */
+const easeInOut = (t: number) => (t < 0.5 ? 8 * t ** 4 : 1 - (-2 * t + 2) ** 4 / 2);
+const BURST_LIFE = 2.4;
+const BURST_GRAVITY = 3.2;
 
 /** Instanced sesame seeds and crumbs drifting down through the frame. */
 const FallingSeeds = ({ count, reduced }: { count: number; reduced: boolean }) => {
@@ -96,15 +104,15 @@ const SauceBurst = ({ fireRef, count }: { fireRef: RefObject<number>; count: num
     const fired = fireRef.current ?? -1;
     const age = fired < 0 ? -1 : state.clock.elapsedTime - fired;
     particles.forEach((p, i) => {
-      if (age < 0 || age > 1.8) {
+      if (age < 0 || age > BURST_LIFE) {
         mesh.setMatrixAt(i, zero);
         return;
       }
       const x = p.vx * age;
-      const y = p.y0 + p.vy * age - 4.5 * age * age;
+      const y = p.y0 + p.vy * age - BURST_GRAVITY * age * age;
       const z = p.vz * age;
-      const s = p.size * Math.max(0, 1 - age / 1.8);
-      const stretch = 1 + Math.min(2, Math.hypot(p.vx, p.vy - 9 * age) * 0.12);
+      const s = p.size * Math.max(0, 1 - age / BURST_LIFE);
+      const stretch = 1 + Math.min(2, Math.hypot(p.vx, p.vy - 2 * BURST_GRAVITY * age) * 0.12);
       m.makeScale(s, s * stretch, s).setPosition(x, y, z);
       mesh.setMatrixAt(i, m);
     });
@@ -222,14 +230,14 @@ const Embers = ({ count }: { count: number }) => {
  * Hero: the burger starts as an exploded stack, assembles, fires a sauce burst,
  * then idles with steam, seeds and embers. Scroll progress lifts and turns it.
  */
-export const HeroScene = ({ scrollRef, reduced, mobile }: HeroSceneProps) => {
+export const HeroScene = ({ scrollRef, reduced, mobile, sideBySide }: HeroSceneProps) => {
   const explodeRef = useRef(reduced ? 0 : START_EXPLODE);
   const burstAt = useRef(-1);
   const steamOpacity = useRef(reduced ? 1 : 0);
   const rig = useRef<THREE.Group>(null);
   const start = useRef<number | null>(null);
   const pointer = useRef({ x: 0, y: 0 });
-  const { viewport, camera, size } = useThree();
+  const { viewport, camera } = useThree();
 
   useEffect(() => {
     const onMove = (e: PointerEvent) => {
@@ -240,39 +248,41 @@ export const HeroScene = ({ scrollRef, reduced, mobile }: HeroSceneProps) => {
     return () => window.removeEventListener('pointermove', onMove);
   }, []);
 
-  const landscape = size.width > size.height * 1.05;
+  const landscape = sideBySide;
 
   useFrame((state, rawDt) => {
     const dt = Math.min(rawDt, 0.05);
-    if (start.current === null) start.current = state.clock.elapsedTime;
-    const t = state.clock.elapsedTime - start.current;
+    // the assembly clock starts once the preloader has gone, so it plays in view
+    if (start.current === null && useUiStore.getState().introDone)
+      start.current = state.clock.elapsedTime;
+    const t = start.current === null ? 0 : state.clock.elapsedTime - start.current;
     if (!reduced) {
       const k = Math.min(1, Math.max(0, (t - HOLD) / ASSEMBLE));
       explodeRef.current = START_EXPLODE * (1 - easeInOut(k));
-      if (k > 0.82 && burstAt.current < 0) burstAt.current = state.clock.elapsedTime;
-      steamOpacity.current = THREE.MathUtils.damp(steamOpacity.current, k >= 1 ? 1 : 0, 1.2, dt);
+      if (k > 0.88 && burstAt.current < 0) burstAt.current = state.clock.elapsedTime;
+      steamOpacity.current = THREE.MathUtils.damp(steamOpacity.current, k >= 0.95 ? 1 : 0, 0.6, dt);
     }
     const scroll = scrollRef.current ?? 0;
     const g = rig.current;
     if (g) {
       const baseX = landscape ? viewport.width * 0.17 : 0;
       const baseY = landscape ? -0.1 : 0;
-      g.position.x = THREE.MathUtils.damp(g.position.x, baseX, 4, dt);
-      g.position.y = THREE.MathUtils.damp(g.position.y, baseY + scroll * 1.2, 6, dt);
-      const idle = reduced ? 0 : t * 0.25;
+      g.position.x = THREE.MathUtils.damp(g.position.x, baseX, 3, dt);
+      g.position.y = THREE.MathUtils.damp(g.position.y, baseY + scroll * 1.2, 4, dt);
+      const idle = reduced ? 0 : t * 0.18;
       g.rotation.y = THREE.MathUtils.damp(
         g.rotation.y,
         -0.5 + idle * 0.4 + pointer.current.x * 0.35 + scroll * 1.6,
-        3,
+        2.2,
         dt,
       );
-      g.rotation.x = THREE.MathUtils.damp(g.rotation.x, 0.08 + pointer.current.y * 0.08, 3, dt);
+      g.rotation.x = THREE.MathUtils.damp(g.rotation.x, 0.08 + pointer.current.y * 0.08, 2.2, dt);
     }
     // camera dolly-in as the burger assembles
     const assembled = 1 - explodeRef.current / START_EXPLODE;
     const targetZ = (landscape ? 10.8 : 11.5) - assembled * (landscape ? 2.2 : 3.2);
-    camera.position.z = THREE.MathUtils.damp(camera.position.z, targetZ, 2.5, dt);
-    camera.position.y = THREE.MathUtils.damp(camera.position.y, 1.1 + assembled * 0.4, 2.5, dt);
+    camera.position.z = THREE.MathUtils.damp(camera.position.z, targetZ, 1.6, dt);
+    camera.position.y = THREE.MathUtils.damp(camera.position.y, 1.1 + assembled * 0.4, 1.6, dt);
     camera.lookAt(0, 0, 0);
   });
 

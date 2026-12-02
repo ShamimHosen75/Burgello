@@ -63,11 +63,20 @@ critical path (see `vite.config.ts`).
 - Screen reader semantics reviewed in code (labels, `aria-live` status, `role="alert"`
   for form errors, `aria-invalid`); not tested with a real screen reader.
 
+- Responsive pass (motion update): every section screenshotted at 360×740, 390×844, 768×1024,
+  1024×768, 1440×900 and 1920×1080, plus a script that flags any element wider than the viewport
+  (none found). Fixed: hero overlapping the burger on portrait tablets (now stacks unless the
+  screen is landscape), hero burger below the fold on small phones, nav links wrapping at 1024 px,
+  delivery house cropped on phones, cramped delivery steps at 768 px, builder bun too large on
+  phones, wider container on 1800 px+ screens.
+- Smooth scrolling checked in headless Chromium: wheel input eases over ~0.5 s and anchor links
+  land under the navbar.
+
 ## Not measured / not done
 
 - **Lighthouse and Core Web Vitals were not measured.** Software WebGL in this container
   would not give meaningful numbers. Run Lighthouse on a Vercel preview with a real device.
 - No automated accessibility scan (axe) yet.
-- No testing on physical iOS / Android devices or Safari/Firefox engines.
-- Viewports between 390 and 1440 px (e.g. tablets) were not individually screenshotted.
+- No testing on physical iOS / Android devices or Safari/Firefox engines. Motion pacing was tuned
+  by eye against the reference in software WebGL; it should be judged on a real GPU too.
 - WhatsApp hand-off is untested end to end because no business number is configured.

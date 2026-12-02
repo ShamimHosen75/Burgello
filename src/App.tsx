@@ -1,3 +1,4 @@
+import { useSmoothScroll } from '@/animations/smoothScroll';
 import { CartDrawer } from '@/components/cart/CartDrawer';
 import { CheckoutDialog } from '@/components/checkout/CheckoutDialog';
 import { ConsentBanner } from '@/components/layout/ConsentBanner';
@@ -16,26 +17,29 @@ import { IngredientBreakdown } from '@/sections/IngredientBreakdown';
 import { PromotionalShowcase } from '@/sections/PromotionalShowcase';
 import { SignatureCollection } from '@/sections/SignatureCollection';
 
-export const App = () => (
-  <>
-    <Preloader />
-    <Navbar />
-    <main id="main">
-      <Hero />
-      <SignatureCollection />
-      <PromotionalShowcase />
-      <BurgerMenu />
-      <IngredientBreakdown />
-      <BrandStory />
-      <CinematicTransition />
-      <BurgerBuilder />
-      <Delivery />
-    </main>
-    <Footer />
-    <CartDrawer />
-    <CheckoutDialog />
-    <QuickView />
-    <Toaster />
-    <ConsentBanner />
-  </>
-);
+export const App = () => {
+  useSmoothScroll();
+  return (
+    <>
+      <Preloader />
+      <Navbar />
+      <main id="main">
+        <Hero />
+        <SignatureCollection />
+        <PromotionalShowcase />
+        <BurgerMenu />
+        <IngredientBreakdown />
+        <BrandStory />
+        <CinematicTransition />
+        <BurgerBuilder />
+        <Delivery />
+      </main>
+      <Footer />
+      <CartDrawer />
+      <CheckoutDialog />
+      <QuickView />
+      <Toaster />
+      <ConsentBanner />
+    </>
+  );
+};

@@ -72,9 +72,9 @@ export const IngredientBreakdown = () => {
       scrollTrigger: {
         trigger: root.current,
         start: 'top top',
-        end: '+=140%',
+        end: '+=170%',
         pin: true,
-        scrub: 0.6,
+        scrub: 1.2,
         anticipatePin: 1,
         onUpdate: () => {
           if (manualRef.current === null) explodeRef.current = proxy.explode;
@@ -84,10 +84,11 @@ export const IngredientBreakdown = () => {
         },
       },
     });
-    tl.to(proxy, { rise: 1, duration: 0.2, ease: 'power2.out' })
-      .to(proxy, { explode: 1, duration: 0.35, ease: 'power2.inOut' })
-      .to(proxy, { explode: 1, duration: 0.3 })
-      .to(proxy, { explode: 0, duration: 0.15, ease: 'power2.inOut' });
+    // rise → explode → hold for reading → re-assemble (evenly paced, no snap at the end)
+    tl.to(proxy, { rise: 1, duration: 0.2, ease: 'sine.out' })
+      .to(proxy, { explode: 1, duration: 0.3, ease: 'sine.inOut' })
+      .to(proxy, { explode: 1, duration: 0.25 })
+      .to(proxy, { explode: 0, duration: 0.25, ease: 'sine.inOut' });
     return () => ScrollTrigger.refresh();
   });
 

@@ -100,6 +100,7 @@ export const OrderSummary = () => {
       </div>
 
       <dl
+        data-lenis-prevent
         className="mt-4 max-h-60 space-y-3 overflow-y-auto pr-1 text-sm"
         data-testid="builder-summary"
       >

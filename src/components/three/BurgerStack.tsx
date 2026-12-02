@@ -114,18 +114,18 @@ export const BurgerStack = ({
       const group = groups.current.get(layer.key);
       if (!group) continue;
       const isExiting = exitingKeys.has(layer.key);
-      const bob = float && e > 0.05 ? Math.sin(t * 1.4 + layer.index * 0.9) * 0.035 * e : 0;
+      const bob = float && e > 0.05 ? Math.sin(t * 1.1 + layer.index * 0.9) * 0.04 * e : 0;
       const targetY = layer.y + layer.index * gap * e + bob;
       const m = motionFor(layer, targetY);
       if (isExiting) {
         m.y += dt * 4.2;
         m.scale = THREE.MathUtils.damp(m.scale, 0, 9, dt);
       } else {
-        m.y = THREE.MathUtils.damp(m.y, targetY, 9, dt);
-        m.scale = THREE.MathUtils.damp(m.scale, layer.key === highlightKey ? 1.06 : 1, 10, dt);
-        m.x = THREE.MathUtils.damp(m.x, layer.key === highlightKey ? 0.14 : 0, 8, dt);
+        m.y = THREE.MathUtils.damp(m.y, targetY, 7, dt);
+        m.scale = THREE.MathUtils.damp(m.scale, layer.key === highlightKey ? 1.06 : 1, 8, dt);
+        m.x = THREE.MathUtils.damp(m.x, layer.key === highlightKey ? 0.14 : 0, 6, dt);
       }
-      m.spin = THREE.MathUtils.damp(m.spin, 0, 6, dt);
+      m.spin = THREE.MathUtils.damp(m.spin, 0, 4.5, dt);
       group.position.set(m.x, m.y, 0);
       group.rotation.y = m.spin;
       group.scale.setScalar(Math.max(0.0001, m.scale));
@@ -136,7 +136,7 @@ export const BurgerStack = ({
       rootReady.current = true;
       root.current.position.y = first
         ? -total / 2
-        : THREE.MathUtils.damp(root.current.position.y, -total / 2, 6, dt);
+        : THREE.MathUtils.damp(root.current.position.y, -total / 2, 4.5, dt);
     }
   });
 

@@ -15,6 +15,12 @@ needs the owner's approval and the business details below.
 
 ## Vercel (recommended)
 
+**Current setup:** the repo is connected to the Vercel project `burgello-store`
+(production branch `main`). Every push to a non-main branch or PR builds a
+login-protected preview; merging to `main` deploys production. An earlier unlinked
+project named `burgello` holds only cancelled builds and can be deleted in Vercel.
+
+
 1. In Vercel, **Add New → Project** and import the GitHub repository.
 2. Vercel reads `vercel.json`: framework Vite, build `npm run build`, output `dist`.
    No environment variables are required.
